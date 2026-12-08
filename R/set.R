@@ -242,7 +242,6 @@ upload_file_to_reference <- function(reference_id,
   return(file_info)
 }
 
-###################
 
 #' Use uploaded metadata file to populate a DataStore reference
 #'
@@ -974,7 +973,7 @@ add_external_link <- function(reference_id, url, description, last_verified = fo
 #'
 #' To update specific elements of the bibliography, use the "set_" functions for those elements instead.
 #'
-#' @param bibliography A list representing a DataStore bibliography. It is recommended that you retrieve the current bibliography using `get_bibliography()` and then modify it as needed.
+#' @param bibliography A list representing a DataStore bibliography. It is recommended that you retrieve the current bibliography using `get_bibliography_editable()` and then modify it as needed.
 #' @inheritParams upload_file_to_reference
 #'
 #' @returns A list representing the new bibliography.
