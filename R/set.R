@@ -998,8 +998,6 @@ set_bibliography <- function(reference_id, bibliography, dev = TRUE, interactive
                              is_dev = dev)
   }
 
-  names(bibliography) <- stringr::str_replace(names(bibliography), pattern = "^description$", "abstract")
-
   bib <- .datastore_request(is_secure = TRUE, is_dev = dev, verbose = verbose) |>
     httr2::req_url_path_append("Reference", reference_id, "Bibliography") |>
     httr2::req_body_json(bibliography) |>
@@ -1009,7 +1007,7 @@ set_bibliography <- function(reference_id, bibliography, dev = TRUE, interactive
   .validate_resp(bib)
 
   bib <- httr2::resp_body_json(bib)
-  bib <- stringr::str_replace(names(bib), pattern = "^abstract$", "description")
+  #bib <- stringr::str_replace(names(bib), pattern = "^abstract$", "description")
 
   return(bib)
 }
