@@ -1,5 +1,6 @@
 # NPSdatastore (development version)
 ## 2026-12-08
+  * update `set_bibliography` to take the output from `get_bibliography_editable` as input. 
   * Add new function `get_bibliography_editable` to hit a new endpoint. This endpoint returns bibliographic information for a reference in the same format as it should/can be submitted to `set_bibliography` whereas `get_bibliography` returned information in a format that was not compatible with `set_bibliography`.
 ## 2026-12-07
   * Breaking API change: the DataStore Legal Authority lookup moved from `FixedList/AccessConstraints/LegalAuthority` to `FixedList/LegalAuthority`. `get_legal_authority()` now uses the new path. The `AccessConstraints` lookups (Distribution, Quality, Sensitivity, SensitivityDetail) return 404 and are not used by this package.
