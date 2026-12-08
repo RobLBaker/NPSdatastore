@@ -1,4 +1,7 @@
 # NPSdatastore (development version)
+## 2026-12-07
+  * Breaking API change: the DataStore Legal Authority lookup moved from `FixedList/AccessConstraints/LegalAuthority` to `FixedList/LegalAuthority`. `get_legal_authority()` now uses the new path. The `AccessConstraints` lookups (Distribution, Quality, Sensitivity, SensitivityDetail) return 404 and are not used by this package.
+    
 ## 2026-09-17
   * add two new functions, `get_unit_geography` and `get_all_nps_units` that hit the Units API via a new helper function `.get_base_units_url`
 
