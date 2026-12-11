@@ -252,6 +252,7 @@ upload_file_to_reference <- function(reference_id,
 #' @param reference_id Integer. The typically 7-digit DataStore reference ID for a specific reference.
 #' @param nps_internal Logical. Is the reference set or internal or restricted (or in draft status)? If so, nps_internal should be set to TRUE (and you must be on the VPN or on an NPS network). Defaults to TRUE.
 #' @param dev Logical. Defaults to FALSE. Target the development or production server?
+#' @param interactive Logical. Prompt for user confirmation before uploading?
 #' @param verbose Logical. Defaults to FALSE. Set to true only for API debugging as verbose responses can be quite verbose.
 #' @param initial_interval Numeric. Seconds to wait before the second status
 #'   check. Defaults to `5`.
@@ -368,7 +369,9 @@ extract_data_package_metadata <- function(reference_id,
   extraction <- .datastore_request(is_secure = nps_internal,
                                 is_dev = dev,
                                 verbose = verbose) |>
-    httr2::req_url_path_append("Reference", reference_id, "MetadataExtraction") |>
+    httr2::req_url_path_append("Reference",
+                               reference_id,
+                               "MetadataExtraction") |>
     httr2::req_body_json(request_body,
                          type = "application/json") |>
     httr2::req_perform()
@@ -556,8 +559,6 @@ wait_for_extraction <- function(reference_id,
   # Validate arguments
   .validate_ref_id(ref_id = reference_id, multiple_ok = FALSE)
 
-
-
   start    <- Sys.time()
   interval <- initial_interval
   attempts <- 0L
@@ -566,7 +567,9 @@ wait_for_extraction <- function(reference_id,
     data.frame(reference_id = reference_id,
                state        = state,
                attempts     = attempts,
-               elapsed_secs = round(as.numeric(difftime(Sys.time(), start, units = "secs"))))
+               elapsed_secs = round(as.numeric(difftime(Sys.time(),
+                                                        start,
+                                                        units = "secs"))))
   }
 
   #Verify that the reference_id is a data package:
@@ -608,8 +611,6 @@ wait_for_extraction <- function(reference_id,
   }
 }
 
-
-
 #' Set file information
 #'
 #' @inheritParams upload_file_to_reference
@@ -625,7 +626,12 @@ wait_for_extraction <- function(reference_id,
 #'   set_file_info(2313985, file_id = 731902, description = "testing 123")
 #' }
 #'
-set_file_info <- function(reference_id, file_id, description, is_508, dev = TRUE, interactive = TRUE, verbose = FALSE) {
+set_file_info <- function(reference_id,
+                          file_id, description,
+                          is_508,
+                          dev = TRUE,
+                          interactive = TRUE,
+                          verbose = FALSE) {
   # Validate arguments
   .validate_ref_id(ref_id = reference_id, multiple_ok = FALSE)
 
@@ -644,7 +650,10 @@ set_file_info <- function(reference_id, file_id, description, is_508, dev = TRUE
                              verbose = verbose)
   }
 
-  file_info <- get_file_info(reference_id, file_id, nps_internal = nps_internal, dev = dev) |>
+  file_info <- get_file_info(reference_id,
+                             file_id,
+                             nps_internal = nps_internal,
+                             dev = dev) |>
     dplyr::select(resourceId,
                   userSort,
                   description,
@@ -659,7 +668,9 @@ set_file_info <- function(reference_id, file_id, description, is_508, dev = TRUE
   }
   # TODO: Add userSort option (currently not working right in the API)
 
-  desc_resp <- .datastore_request(is_secure = nps_internal, is_dev = dev, verbose = verbose) |>
+  desc_resp <- .datastore_request(is_secure = nps_internal,
+                                  is_dev = dev,
+                                  verbose = verbose) |>
     httr2::req_url_path_append("Reference", reference_id, "DigitalFiles") |>
     httr2::req_body_json(file_info,
                          type = "application/json") |>
