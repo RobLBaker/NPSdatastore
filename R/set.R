@@ -263,10 +263,13 @@ upload_file_to_reference <- function(reference_id,
 #'   before giving up and returning a `"timeout"` state. Defaults to `65 * 60`
 #'   (65 minutes).
 #'
-#' @returns
+#' @returns a 1x4 data frame with values for the reference_id, state, attempts, and elapsed seconds
 #' @export
 #'
 #' @examples
+#' \dontrun{
+#' extract_data_package_metadata(1234567)
+#' }
 extract_data_package_metadata <- function(reference_id,
                                           nps_internal     = TRUE,
                                           dev              = FALSE,
@@ -462,7 +465,8 @@ check_dp_metadata_extraction <- function(reference_id,
     if (is.null(state)) "unexpected" else state
   },
   error = function(e) {
-    if (verbose) message("Metadata extraction check failed: ", conditionMessage(e))
+    if (verbose) message("Metadata extraction check failed: ",
+                         conditionMessage(e))
     "request_error"
   })
 }
