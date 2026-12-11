@@ -1,7 +1,7 @@
 Package: NPSdatastore
 Title: R Interface for the National Park Service DataStore API
 Version: 0.0.0.9004
-Authors@R:c(
+Authors@R: c(
     person(given = c("Robert", "L."), family = "Baker",
            email = "robert_baker@nps.gov",
            role = c("aut", "cre"),
@@ -28,6 +28,7 @@ Imports:
     dplyr,
     glue,
     httr2,
+    jsonlite,
     lubridate,
     magrittr,
     purrr,
