@@ -23,6 +23,8 @@ extract_data_package_metadata(
 
 \item{dev}{Logical. Defaults to FALSE. Target the development or production server?}
 
+\item{interactive}{Logical. Prompt for user confirmation before uploading?}
+
 \item{verbose}{Logical. Defaults to FALSE. Set to true only for API debugging as verbose responses can be quite verbose.}
 
 \item{initial_interval}{Numeric. Seconds to wait before the second status
